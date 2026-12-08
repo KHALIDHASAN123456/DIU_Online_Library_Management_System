@@ -8,4 +8,12 @@ const app = require('./app');
 const jobs = require('./utils/jobs');
 
 const PORT = process.env.PORT || 5000;
-connectDB().then(() => app.listen(PORT, () => { console.log(`API running on http://localhost:${PORT}`); jobs.start(); }));
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`API running on http://localhost:${PORT}`);
+    jobs.start();
+  });
+}).catch(() => {
+  console.error('API not started because MongoDB is unavailable.');
+  process.exitCode = 1;
+});

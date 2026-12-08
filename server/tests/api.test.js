@@ -75,7 +75,12 @@ before(async () => {
   tokens.s2 = await login('s2@t.test', 'Student@123');
 });
 
-after(async () => { fs.rmSync(uploadDir, { recursive: true, force: true }); jobs.stop(); await new Promise((r) => server.close(r)); await mongoose.disconnect(); });
+after(async () => {
+  fs.rmSync(uploadDir, { recursive: true, force: true });
+  jobs.stop();
+  if (server) await new Promise((resolve) => server.close(resolve));
+  if (mongoose.connection.readyState) await mongoose.disconnect();
+});
 
 describe('auth: email verification and password reset', () => {
   test('wrong password is rejected', async () => {
