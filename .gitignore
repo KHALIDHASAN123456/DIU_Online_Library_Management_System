@@ -1,0 +1,6 @@
+node_modules
+.env
+dist
+# uploaded book covers (keep the folder, not the files)
+server/uploads/*
+!server/uploads/.gitkeep
